@@ -1,0 +1,1932 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1232,
+        912
+      ],
+      "id": "7107ed30-00b1-4024-8e95-42071f9312fb",
+      "name": "When chat message received",
+      "webhookId": "7ac51a0b-cc89-4d29-a3af-5dbdb55d1c5a"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.chatInput }}",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "email",
+              "description": "user email",
+              "required": true
+            },
+            {
+              "name": "interest",
+              "description": "user interests",
+              "required": true
+            },
+            {
+              "name": "timeframe",
+              "description": "The frequency or specific time the user wants to receive the newsletter, for exemple every monday, daily, once a month"
+            },
+            {
+              "name": "delete informations",
+              "type": "boolean",
+              "description": "possibility that the user will want to delete his informations that we are keeping inside our database"
+            },
+            {
+              "name": "Subscribe",
+              "type": "boolean",
+              "description": "does it seems like the user want to subscribe to the newletter by saying in exemple he wants to receive one or not"
+            },
+            {
+              "name": "Login in",
+              "description": "If the user explicitly uses the command \"/login\" with his mail after"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        -1008,
+        912
+      ],
+      "id": "015b2998-eb21-4f02-ada3-add1b54b39f0",
+      "name": "Information Extractor"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -944,
+        1136
+      ],
+      "id": "7c09e848-e57c-4607-b8fa-d998094d47ec",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "jEG7A9eey8dkvpQH",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "subscribed": "={{ $('Information Extractor').item.json.output.Subscribe }}",
+            "login": false,
+            "email": "={{ $('Information Extractor').item.json.output.email }}",
+            "interests": "={{ $('Information Extractor').item.json.output.interest }}",
+            "timeframe": "={{ $('Information Extractor').item.json.output.timeframe }}",
+            "day": "={{ $json.output.day }}",
+            "minutes": "={{ $json.output.minutes }}",
+            "emailsent": false
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "interests",
+              "displayName": "interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "timeframe",
+              "displayName": "timeframe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "subscribed",
+              "displayName": "subscribed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "login",
+              "displayName": "login",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ArticleContent",
+              "displayName": "ArticleContent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "day",
+              "displayName": "day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "minutes",
+              "displayName": "minutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "emailsent",
+              "displayName": "emailsent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        368,
+        480
+      ],
+      "id": "639ffb6b-589d-4b0e-a287-77b9a333bd00",
+      "name": "Insert row",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        -160
+      ],
+      "id": "0f07b0af-386f-4561-b6ed-e8ef231cc34b",
+      "name": "Delete row(s)"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        64,
+        -816
+      ],
+      "id": "d6729898-8e03-4e28-b47a-073259e4159c",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "jEG7A9eey8dkvpQH",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are writing a personalized newsletter.\n\nUser interests:{{ $('user needs email sending').item.json.interests }}\n\nHere are the Tavily search results:\n{{ JSON.stringify($json) }}\n\nWrite a short HTML newsletter using only these results.\n\nRules:\n- Use maximum 3 articles.\n- Do not invent URLs.\n- Do not invent sources.\n- Include the article title, short summary, and link.\n- Return only HTML, no markdown.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        48,
+        -1008
+      ],
+      "id": "7a04f49b-a400-4c7f-b533-d43277cf3639",
+      "name": "Article writter agent"
+    },
+    {
+      "parameters": {
+        "fromEmail": "kmaksymilian60@gmail.com",
+        "toEmail": "={{ $('user needs email sending').item.json.email }}",
+        "subject": "=newsletter about {{ $('user needs email sending').item.json.interests }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        -1008
+      ],
+      "id": "9392de65-c1c8-4c50-a77d-8731c1029471",
+      "name": "Send an Email",
+      "webhookId": "cbfe4b42-a67b-4668-bfee-b1ab663809ea",
+      "credentials": {
+        "smtp": {
+          "id": "o7RygTrqFIBX0Knv",
+          "name": "SMTP account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "verify account",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "email",
+              "fieldType": "email",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -480,
+        1200
+      ],
+      "id": "a7785b23-4dfa-4256-a65e-2e3fda62ff7b",
+      "name": "On form submission",
+      "webhookId": "fcb57c21-10e2-42d2-9d7e-39bf37abe8fa"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f263817e-b824-434e-813a-c2ad60cbef2e",
+              "leftValue": "={{ $json.output.Subscribe }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "00e9b142-8ead-463e-8e07-67b226fef7ff",
+              "leftValue": "={{ $json.output['delete informations'] }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c1746474-693b-47c6-ab6a-660a14543e6b",
+              "leftValue": "={{ $json.output['Login in'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -656,
+        96
+      ],
+      "id": "c4961f70-1637-4ec2-bd4e-5af7e1bf3102",
+      "name": " private comand execution"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.login }}",
+                    "rightValue": false,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    },
+                    "id": "d8807ba7-cb68-4b63-be64-9d3ad5da8003"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a887f3be-12c9-472c-9325-bd2185bdab1e",
+                    "leftValue": "={{ $('Information Extractor').item.json.output.Subscribe }}",
+                    "rightValue": false,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0c43c25a-ef94-401a-8af2-02adae82e7ce",
+                    "leftValue": "={{ $('Information Extractor').item.json.output['delete informations'] }}",
+                    "rightValue": false,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        -368
+      ],
+      "id": "69da34b2-d8d4-4754-a4c8-5cc4a87cb64f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.output.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -432,
+        -352
+      ],
+      "id": "8483c932-b865-48ea-982b-c78f46ce5b78",
+      "name": "Get row(s)2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "subscribed": false
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "interests",
+              "displayName": "interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "timeframe",
+              "displayName": "timeframe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "subscribed",
+              "displayName": "subscribed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "login",
+              "displayName": "login",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ArticleContent",
+              "displayName": "ArticleContent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "day",
+              "displayName": "day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "minutes",
+              "displayName": "minutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "emailsent",
+              "displayName": "emailsent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "pay",
+              "displayName": "pay",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        -352
+      ],
+      "id": "ee581f04-f7ae-4518-95f2-6f46f130c6bd",
+      "name": "Update row(s)1"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.output.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -432,
+        288
+      ],
+      "id": "a9b915a7-0c52-4694-af7c-b88de8e9424c",
+      "name": "Get row(s)3",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "interests": "={{ $json.interests }}",
+            "timeframe": "={{ $json.timeframe }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "interests",
+              "displayName": "interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "timeframe",
+              "displayName": "timeframe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "subscribed",
+              "displayName": "subscribed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "login",
+              "displayName": "login",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        368,
+        32
+      ],
+      "id": "9cfbc295-9d58-409b-bc28-d8dc0499ca10",
+      "name": "Update row(s)2",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "query": "=latest news about {{ $json.interests }} this week from reliable sources",
+        "options": {
+          "topic": "news",
+          "search_depth": "basic",
+          "max_results": 5,
+          "include_answer": "basic",
+          "include_raw_content": false
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -1008
+      ],
+      "id": "2e3f7d4c-c0e9-4fd4-8055-60593b73b8fc",
+      "name": "Search",
+      "credentials": {
+        "tavilyApi": {
+          "id": "ipKaNl7ShOmch7Le",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "html": "{{ $json.output.replace('```html', '').replace('```', '') }}"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        -1008
+      ],
+      "id": "a3a41021-eaf6-44f7-9e62-ca8d7df84a58",
+      "name": "HTML",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "K1rOQNCPTm2fq5dd",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/K1rOQNCPTm2fq5dd",
+          "cachedResultName": "Login system by form"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ $json.email }}"
+          },
+          "matchingColumns": [
+            "email"
+          ],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -240,
+        1200
+      ],
+      "name": "Call Login system by form",
+      "id": "bab6e356-90f6-403f-b20c-e2082d47cf95"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "yWdfneyMbmxoD3bU",
+          "mode": "list"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "output_email": "={{ $('Information Extractor').item.json.output.email }}"
+          },
+          "matchingColumns": [
+            "output_email"
+          ],
+          "schema": [
+            {
+              "id": "output_email",
+              "displayName": "output_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        368,
+        -544
+      ],
+      "name": "Call login via chat bot",
+      "id": "4e63a735-ee34-4dac-9fe9-cef7615a5174"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        16,
+        688
+      ],
+      "id": "0353a038-ea40-4157-9ead-590d6b8e2afb",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "jEG7A9eey8dkvpQH",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"day\": \"0\",\n  \"minutes\": \"690\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        704
+      ],
+      "id": "faf1dd7c-9bf2-4f4a-aa75-cad7a5f4ba93",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "day",
+              "keyValue": "={{ $json.currentday }}"
+            },
+            {
+              "keyName": "minutes",
+              "condition": "lte",
+              "keyValue": "={{ $json.currenttime }}"
+            },
+            {
+              "keyName": "emailsent",
+              "condition": "isFalse"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -624,
+        -1008
+      ],
+      "id": "7c51bf81-aa2d-4d52-aed8-ec29ebcb76ac",
+      "name": "Get row(s)1",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1072,
+        -1008
+      ],
+      "id": "b2e91df6-64ba-4a9d-8993-36f4607e6526",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $('user needs email sending').item.json.email }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "emailsent": true
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "interests",
+              "displayName": "interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "timeframe",
+              "displayName": "timeframe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "subscribed",
+              "displayName": "subscribed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "login",
+              "displayName": "login",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ArticleContent",
+              "displayName": "ArticleContent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "day",
+              "displayName": "day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "minutes",
+              "displayName": "minutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "emailsent",
+              "displayName": "emailsent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        848,
+        -1008
+      ],
+      "id": "33128022-e778-479a-ae9d-271b8c49baad",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a date modifier.\nThis is the date you get in input {{ $(' private comand execution').item.json.output.timeframe }}\nbased of that you need to modify the date like that a number which will be the day from 0 to 6 for sunday to saturday.\nYou will also need to convert hour to minutes and add them to the minutes",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        16,
+        480
+      ],
+      "id": "f08a48fd-1b5f-404e-b6a9-d90c46cde081",
+      "name": " Get date"
+    },
+    {
+      "parameters": {
+        "message": "Your account is not verified please verify it with the code that was sent to you.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        -544
+      ],
+      "id": "24375cac-2883-4936-a859-6a7b9f7b6412",
+      "name": "Account not verified",
+      "webhookId": "29928894-be8b-4f56-9fba-08a2a320bdca"
+    },
+    {
+      "parameters": {
+        "message": "Your account has been unsubscribed from the newsletter successfully",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        -352
+      ],
+      "id": "2a2dadd1-aead-4f91-9f23-94c554275f94",
+      "name": "Unsubscribe",
+      "webhookId": "a66c5e4e-3363-416d-a69b-a7601ded4f2c"
+    },
+    {
+      "parameters": {
+        "message": "Your account has been deleted",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        -160
+      ],
+      "id": "6fc46dbf-b7c2-45ac-ac47-15c7fc49ebc6",
+      "name": "delete informations",
+      "webhookId": "a66c5e4e-3363-416d-a69b-a7601ded4f2c"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "Your account has been verified successfully\nYou can now execute any command you want.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        112
+      ],
+      "id": "7baa0ba5-9edb-4d9a-a111-c6c1766555d3",
+      "name": "Account succesfuly verified",
+      "webhookId": "a66c5e4e-3363-416d-a69b-a7601ded4f2c"
+    },
+    {
+      "parameters": {
+        "message": "You do not have access to the paid feature; please pay the €67 subscription through me.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        224
+      ],
+      "id": "30474ed6-adbf-4b96-a8d1-96f63b304c4b",
+      "name": "User not paying 67€",
+      "webhookId": "db394028-7f7a-45ce-84d2-6a044db985dd"
+    },
+    {
+      "parameters": {
+        "message": "Your account has been updated succesfully",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        544
+      ],
+      "id": "76db7014-6672-41fd-b91b-2cde9e80a56e",
+      "name": "User data modified succesfuly",
+      "webhookId": "a66c5e4e-3363-416d-a69b-a7601ded4f2c"
+    },
+    {
+      "parameters": {
+        "message": "Your account has been created successfuly",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        832
+      ],
+      "id": "fc0279e8-2332-4891-9e4b-2517d326f073",
+      "name": "User created sucsessfuly",
+      "webhookId": "a66c5e4e-3363-416d-a69b-a7601ded4f2c"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f124907f-b549-43dd-86da-7eb487f0a279",
+              "leftValue": false,
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        80,
+        128
+      ],
+      "id": "b8d47207-fa79-4dda-bee9-5e4777184f98",
+      "name": "Is user paying"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3ea3e992-0377-4153-a61f-b613e3b25fd0",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2f7a2ed5-0243-4719-b573-2fff74d57e2b",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -208,
+        288
+      ],
+      "id": "fab1089b-3b46-4848-bec6-ab06f806d3fe",
+      "name": "is user registered"
+    },
+    {
+      "parameters": {
+        "jsCode": "var currentdate = new Date();\nvar currentday = currentdate.getUTCDay()\nvar currenttime = (currentdate.getUTCHours() + 2) * 60 + currentdate.getUTCMinutes()\n\nreturn { \n  json :{\n    currentday: currentday,\n    currenttime: currenttime,\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -848,
+        -1008
+      ],
+      "id": "92a27b00-fe90-42d8-a6f2-458bbeacd884",
+      "name": "Get current date"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8a95a784-f89b-4a61-9bc3-8feb2b66bf46",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -400,
+        -1008
+      ],
+      "id": "2749ea80-c670-42e2-a611-0e798b08d4d2",
+      "name": "user needs email sending"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1088,
+        -736
+      ],
+      "id": "8de2e5a8-7bdc-407d-a4c7-7bb4db9feafd",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0ysEDMIE8y2hpazU",
+          "mode": "list",
+          "cachedResultName": "user data table",
+          "cachedResultUrl": "/projects/v0BrH3ZvBe92Wjw3/datatables/0ysEDMIE8y2hpazU"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "emailsent": false
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "interests",
+              "displayName": "interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "timeframe",
+              "displayName": "timeframe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "subscribed",
+              "displayName": "subscribed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "login",
+              "displayName": "login",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "ArticleContent",
+              "displayName": "ArticleContent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "day",
+              "displayName": "day",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "minutes",
+              "displayName": "minutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "emailsent",
+              "displayName": "emailsent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "pay",
+              "displayName": "pay",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        -880,
+        -736
+      ],
+      "id": "494d3601-3515-41bb-8373-963bc8873965",
+      "name": "Update row(s)3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor": {
+      "main": [
+        [
+          {
+            "node": " private comand execution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "User created sucsessfuly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Article writter agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Article writter agent": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Call Login system by form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " private comand execution": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s)3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)2": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Account not verified",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)": {
+      "main": [
+        [
+          {
+            "node": "delete informations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)3": {
+      "main": [
+        [
+          {
+            "node": "is user registered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row(s)2": {
+      "main": [
+        [
+          {
+            "node": "User data modified succesfuly",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row(s)1": {
+      "main": [
+        [
+          {
+            "node": "Unsubscribe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Article writter agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call login via chat bot": {
+      "main": [
+        [
+          {
+            "node": "Account succesfuly verified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": " Get date",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": " Get date",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)1": {
+      "main": [
+        [
+          {
+            "node": "user needs email sending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get current date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " Get date": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Account not verified": {
+      "main": [
+        [
+          {
+            "node": "Call login via chat bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unsubscribe": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "delete informations": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Account succesfuly verified": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User not paying 67€": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User data modified succesfuly": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User created sucsessfuly": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is user paying": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "User not paying 67€",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "is user registered": {
+      "main": [
+        [
+          {
+            "node": "Is user paying",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": " Get date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get current date": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "user needs email sending": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "820a61dd-3317-4db5-85fc-68811a659513",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6d5f277e11aed5351618ccc7549203670dc581e88857c77a5be043ff7fba6d88"
+  },
+  "id": "8JIrB5vUuAeAO7Z6",
+  "tags": []
+}
